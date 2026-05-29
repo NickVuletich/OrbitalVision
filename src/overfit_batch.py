@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from dataset import BuildingDataset
 from model import TinyUNet
 from pathlib import Path
+from metrics import segmentation_metrics
 
 dataset = BuildingDataset(
     image_dir="data/raw/archive/png/train",
@@ -30,7 +31,7 @@ new_images, new_masks = next(loader_iter)   # batch 1
 print(f"overfit mask positive ratio: {overfit_masks.mean().item():.4f}")
 print(f"new mask positive ratio: {new_masks.mean().item():.4f}")
 
-for step in range(5000):
+for step in range(1000):
     logits = model(overfit_images)
     loss = loss_fn(logits, overfit_masks)
 
@@ -43,8 +44,8 @@ for step in range(5000):
         print("masks:", overfit_masks.shape)
         print("logits:", logits.shape)
 
-    if step % 1000 == 0:
-       print(f"batch iteration {step} | loss: {loss.item():.4f}")
+    if step % 100 == 0:
+       print(f"batch step {step} | loss: {loss.item():.4f}")
 
 
 model.eval()
@@ -52,8 +53,22 @@ model.eval()
 with torch.no_grad():
     logits = model(new_images)
     probs = torch.sigmoid(logits)
-    preds = probs > 0.5
 
+    for threshold in [0.1, 0.2, 0.3, 0.4, 0.5]:
+        preds = probs > threshold
+        metrics = segmentation_metrics(preds, new_masks)
+
+        print(f"\nthreshold: {threshold}")
+        for name, value in metrics.items():
+            print(f"{name}: {value:.4f}")
+
+    new_loss = loss_fn(logits, new_masks)
+    print("new batch loss:", new_loss.item())
+
+    metrics = segmentation_metrics(preds, new_masks)
+
+    for name, value in metrics.items():
+        print(f"{name}: {value:.4f}")
 
     print("prob min:", probs.min().item())
     print("prob max:", probs.max().item())
@@ -90,5 +105,5 @@ with torch.no_grad():
     Path("outputs/figures").mkdir(parents=True, exist_ok=True)
 
     plt.tight_layout()
-    plt.savefig("outputs/figures/generalization_after_overfit_5000.png", dpi=200, bbox_inches="tight")
+    #plt.savefig("outputs/figures/generalization_after_overfit_5000.png", dpi=200, bbox_inches="tight")
     plt.show()
