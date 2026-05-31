@@ -4,6 +4,7 @@ from dataset import BuildingDataset
 from model import TinyUNet
 from pathlib import Path
 from metrics import segmentation_metrics
+import random
 
 CHECKPOINT_FILE = "outputs/checkpoints/tiny_unet_best_500partial.pt"
 
@@ -12,6 +13,7 @@ checkpoint = torch.load(CHECKPOINT_FILE)
 IMAGE_SIZE = checkpoint["image_size"]
 THRESHOLD = checkpoint["threshold"] # Comes from the trained model
 MODEL_WEIGHTS = checkpoint["model_state_dict"]
+IMAGE_NUM = random.randrange(4)
 
 print("Checkpoint Prints")
 print(
@@ -32,7 +34,7 @@ val_dataset = BuildingDataset(
     image_size=IMAGE_SIZE,
 )
 
-image, mask = val_dataset[0]
+image, mask = val_dataset[IMAGE_NUM]
 print(f"Image Shape: {image.size()}")
 print(f"Mask Shape: {mask.size()}")
 
@@ -83,5 +85,5 @@ with torch.no_grad():
     Path("outputs/figures").mkdir(parents=True, exist_ok=True)
 
     plt.tight_layout()
-    plt.savefig("outputs/figures/predict_val_sample_0.png", dpi=200, bbox_inches="tight")
+    plt.savefig("outputs/figures/predict_val_sample_3.png", dpi=200, bbox_inches="tight")
     plt.show()
