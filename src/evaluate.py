@@ -34,6 +34,7 @@ for element in range(len(dataset)):
 
     #print(f"Batch Shape: {image_batch.size()}")
 
+
     with torch.no_grad():
         logits = model(image_batch)
         prob = torch.sigmoid(logits)
