@@ -32,7 +32,7 @@ for element in range(len(dataset)):
     image_batch = image.unsqueeze(0)
     mask_batch = mask.unsqueeze(0)
 
-    print(f"Batch Shape: {image_batch.size()}")
+    #print(f"Batch Shape: {image_batch.size()}")
 
     with torch.no_grad():
         logits = model(image_batch)
@@ -57,14 +57,10 @@ average_pred_ratio = total_pred_ratio / len(dataset)
 average_mask_ratio = total_mask_ratio / len(dataset)
 
 print("Final Test Results")
+print(f"Test Samples: {len(dataset)}")
 print(f"Test IoU: {average_iou:.4f}")
 print(f"Test Dice: {average_dice:.4f}")
 print(f"Test precision: {average_precision:.4f}")
 print(f"Test recall: {average_recall:.4f}")
 print(f"Pred positive ratio: {average_pred_ratio:.4f}")
 print(f"Mask positive ratio: {average_mask_ratio:.4f}")
-
-
-
-
-
