@@ -13,7 +13,8 @@ checkpoint = torch.load(CHECKPOINT_FILE)
 IMAGE_SIZE = checkpoint["image_size"]
 THRESHOLD = checkpoint["threshold"] # Comes from the trained model
 MODEL_WEIGHTS = checkpoint["model_state_dict"]
-IMAGE_NUM = random.randrange(4)
+SPLIT = "val"
+
 
 print("Checkpoint Prints")
 print(
@@ -28,13 +29,16 @@ model = TinyUNet()
 model.load_state_dict(MODEL_WEIGHTS)
 model.eval()
 
-val_dataset = BuildingDataset(
-    image_dir="data/raw/archive/png/val",
-    mask_dir="data/raw/archive/png/val_labels",
+dataset = BuildingDataset(
+    image_dir=f"data/raw/archive/png/{SPLIT}",
+    mask_dir=f"data/raw/archive/png/{SPLIT}_labels",
     image_size=IMAGE_SIZE,
 )
 
-image, mask = val_dataset[IMAGE_NUM]
+IMAGE_NUM = random.randrange(len(dataset))
+print(f"Selected {SPLIT} sample index: {IMAGE_NUM}")
+
+image, mask = dataset[IMAGE_NUM]
 print(f"Image Shape: {image.size()}")
 print(f"Mask Shape: {mask.size()}")
 
@@ -85,5 +89,7 @@ with torch.no_grad():
     Path("outputs/figures").mkdir(parents=True, exist_ok=True)
 
     plt.tight_layout()
-    plt.savefig("outputs/figures/predict_val_sample_3.png", dpi=200, bbox_inches="tight")
+    output_path = f"outputs/figures/predict_{SPLIT}_sample_{IMAGE_NUM}.png"
+    plt.savefig(output_path, dpi=200, bbox_inches="tight")
+    print(f"Saved prediction figure to: {output_path}")
     plt.show()
