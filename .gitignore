@@ -12,6 +12,10 @@ data/processed/
 !data/README.md
 !data/.gitkeep
 
+# Dataset archives
+data/**/*.zip
+data/**/*.tar
+data/**/*.tar.gz
 
 # =========================
 # Model artifacts / outputs
