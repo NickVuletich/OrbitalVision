@@ -30,8 +30,8 @@ outputs/checkpoints/
 # Logs
 outputs/logs/
 
-# Keep small report figures if you want them on GitHub
-# outputs/figures/ is intentionally NOT ignored
+# Generated figures stay local
+outputs/figures/
 
 
 # =========================
