@@ -1,4 +1,3 @@
-import torch
 
 def segmentation_metrics(preds, targets, eps=1e-7):
     """

@@ -2,10 +2,10 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 import matplotlib.pyplot as plt
-from dataset import BuildingDataset
-from model import TinyUNet
+from src.dataset import BuildingDataset
+from src.model import TinyUNet
 from pathlib import Path
-from metrics import segmentation_metrics
+from src.metrics import segmentation_metrics
 
 dataset = BuildingDataset(
     image_dir="data/raw/archive/png/train",
@@ -80,9 +80,6 @@ with torch.no_grad():
     true_mask = new_masks[0, 0].detach().cpu()
     prob_map = probs[0, 0].detach().cpu()
     pred_mask = preds[0, 0].detach().cpu()
-
-    #print("image_to_show shape:", image_to_show.shape)
-    #print("image min/max:", image_to_show.min().item(), image_to_show.max().item())
 
     fig, axes = plt.subplots(1, 4, figsize=(16, 4))
 

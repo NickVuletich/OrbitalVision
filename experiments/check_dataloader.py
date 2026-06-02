@@ -1,5 +1,5 @@
 from torch.utils.data import DataLoader
-from dataset import BuildingDataset
+from src.dataset import BuildingDataset
 
 dataset = BuildingDataset(
     image_dir="data/raw/archive/png/train",

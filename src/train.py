@@ -41,6 +41,7 @@ val_loader = DataLoader(
     shuffle=False,
 )
 
+# Use to make training different
 """
 # random horizontal flip
 if random.random() > 0.5:

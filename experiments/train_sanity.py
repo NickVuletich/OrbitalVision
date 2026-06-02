@@ -2,8 +2,8 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from dataset import BuildingDataset
-from model import TinyUNet
+from src.dataset import BuildingDataset
+from src.model import TinyUNet
 
 dataset = BuildingDataset(
     image_dir="data/raw/archive/png/train",

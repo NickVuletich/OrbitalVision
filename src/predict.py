@@ -11,7 +11,7 @@ CHECKPOINT_FILE = "outputs/checkpoints/tiny_unet_best_500partial.pt"
 checkpoint = torch.load(CHECKPOINT_FILE)
 
 IMAGE_SIZE = checkpoint["image_size"]
-THRESHOLD = checkpoint["threshold"] # Comes from the trained model
+THRESHOLD = checkpoint["threshold"]     # Comes from the trained model
 MODEL_WEIGHTS = checkpoint["model_state_dict"]
 SPLIT = "val"
 

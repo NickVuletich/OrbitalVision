@@ -17,7 +17,6 @@ class DoubleConv(nn.Module):
 
     def forward(self, x):
         return self.net(x)
-    
 
 class TinyUNet(nn.Module):
     def __init__(self):
@@ -40,7 +39,6 @@ class TinyUNet(nn.Module):
         self.out_conv = nn.Conv2d(16, 1, kernel_size=1)
 
     def forward(self, x):
-        #Encoder
         e1 = self.enc1(x)
         p1 = self.pool1(e1)
 
@@ -60,7 +58,6 @@ class TinyUNet(nn.Module):
         logits = self.out_conv(d2)
         
         return logits
-
 
 if __name__ == "__main__":
     x = torch.randn(4, 3, 256, 256)

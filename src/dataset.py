@@ -4,19 +4,6 @@ from torch.utils.data import Dataset
 import numpy as np
 import torch
 
-"""
-1. Store image_dir
-2. Store mask_dir
-3. Find all image paths
-4. Return length
-5. Given an index:
-   - get image path
-   - build matching mask path
-   - open image as RGB
-   - open mask as grayscale
-   - convert both to tensors eventually
-"""
-
 class BuildingDataset(Dataset):
     def __init__(self, image_dir, mask_dir, image_size=256):
         self.image_size = image_size
