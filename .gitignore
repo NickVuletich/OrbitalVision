@@ -21,6 +21,9 @@ data/**/*.tar.gz
 # Model artifacts / outputs
 # =========================
 
+#Support files
+OrbitalVision-Context.txt
+
 # Large model files
 outputs/checkpoints/
 *.pt
